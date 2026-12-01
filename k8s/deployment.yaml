@@ -1,0 +1,50 @@
+# Deployment = keeps the wanted number of app Pods running all the time
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: module3-app
+  namespace: production
+  labels:
+    app: module3-app
+spec:
+  replicas: 2                      # run 2 copies (Pods) of the app
+  selector:
+    matchLabels:
+      app: module3-app             # manage Pods that carry this label
+  template:                        # blueprint for every Pod
+    metadata:
+      labels:
+        app: module3-app
+    spec:
+      containers:
+        - name: module3-app
+          image: joyantasarkerjoy/module-3-deployment:v1   # image on Docker Hub
+          imagePullPolicy: Always  # always pull the image from Docker Hub
+          ports:
+            - containerPort: 5000  # the app listens on 5000 inside the Pod
+          env:
+            - name: PORT
+              value: "5000"
+          resources:
+            requests:              # minimum the Pod is guaranteed
+              cpu: 100m
+              memory: 64Mi
+            limits:                # maximum the Pod may use
+              cpu: 250m
+              memory: 128Mi
+          readinessProbe:          # "is it ready to receive traffic?"
+            httpGet:
+              path: /api
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:           # "is it still alive? if not, restart it"
+            httpGet:
+              path: /api
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000        # the "node" user inside the image
+            allowPrivilegeEscalation: false

@@ -1,0 +1,17 @@
+# Files and folders that must NOT be sent into the Docker image
+node_modules
+npm-debug.log*
+.git
+.github
+.gitignore
+.vscode
+.idea
+test
+k8s
+docs
+Dockerfile
+.dockerignore
+Jenkinsfile
+*.md
+.env
+.env.*

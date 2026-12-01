@@ -1,0 +1,7 @@
+# Namespace = a separate "room" inside the cluster for production apps
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: production
+  labels:
+    environment: production

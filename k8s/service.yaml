@@ -1,0 +1,18 @@
+# Service = one stable address that sends traffic to the app Pods
+apiVersion: v1
+kind: Service
+metadata:
+  name: module3-app-svc
+  namespace: production
+  labels:
+    app: module3-app
+spec:
+  type: NodePort                   # open a port on the EC2 node itself
+  selector:
+    app: module3-app               # send traffic to Pods with this label
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80                     # port of the Service inside the cluster
+      targetPort: 5000             # port of the container
+      nodePort: 30080              # port opened on the EC2 (30000-32767)
